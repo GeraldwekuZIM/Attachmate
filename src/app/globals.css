@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f7fc;
+  --foreground: #13213b;
+  --muted: #eef3fb;
+  --muted-foreground: #5f6f8d;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-foreground: #13213b;
+  --popover: #ffffff;
+  --popover-foreground: #13213b;
+  --primary: #3459f2;
+  --primary-foreground: #f8fbff;
+  --secondary: #dde7ff;
+  --secondary-foreground: #1f3a8a;
+  --accent: #dfe8ff;
+  --accent-foreground: #233560;
+  --success: #0f766e;
+  --warning: #b45309;
+  --destructive: #dc2626;
+  --destructive-foreground: #fef2f2;
+  --border: rgba(143, 165, 205, 0.28);
+  --input: rgba(255, 255, 255, 0.94);
+  --ring: rgba(52, 89, 242, 0.26);
+  --sidebar: rgba(18, 28, 52, 0.95);
+  --sidebar-foreground: #eef4ff;
+  --sidebar-muted: rgba(130, 153, 203, 0.24);
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --surface-dark: rgba(16, 24, 44, 0.88);
+  --radius: 1.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-dark: var(--surface-dark);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(87, 127, 255, 0.18), transparent 32%),
+      radial-gradient(circle at 85% 10%, rgba(148, 188, 255, 0.18), transparent 22%),
+      radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.1), transparent 26%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(244, 247, 252, 0.88));
+    font-family: var(--font-manrope), sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), sans-serif;
+  }
+
+  ::selection {
+    background: rgba(52, 89, 242, 0.18);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-panel {
+  @apply relative overflow-hidden rounded-[30px] border border-white/65 bg-card shadow-[0_28px_90px_-42px_rgba(19,33,59,0.42)] backdrop-blur-xl;
+}
+
+.surface-card {
+  @apply relative overflow-hidden rounded-[30px] border border-white/65 bg-surface shadow-[0_28px_90px_-44px_rgba(19,33,59,0.34)] backdrop-blur-xl;
+}
+
+.surface-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0)),
+    radial-gradient(circle at top right, rgba(52, 89, 242, 0.08), transparent 34%);
+}
+
+.surface-card > * {
+  position: relative;
+}
+
+.surface-card-dark {
+  @apply relative overflow-hidden rounded-[32px] border border-white/10 bg-surface-dark text-white shadow-[0_32px_90px_-46px_rgba(2,6,23,0.88)];
+}
+
+.surface-card-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top right, rgba(96, 140, 255, 0.24), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+}
+
+.surface-card-dark > * {
+  position: relative;
+}
+
+.inset-card {
+  @apply rounded-[24px] border border-border/75 bg-surface-strong shadow-[0_20px_40px_-32px_rgba(19,33,59,0.3)];
+}
+
+.eyebrow-pill {
+  @apply inline-flex items-center gap-2 rounded-full border border-primary/12 bg-primary/9 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-primary;
+}
+
+.soft-divider {
+  @apply h-px w-full bg-[linear-gradient(90deg,rgba(52,89,242,0),rgba(52,89,242,0.18),rgba(52,89,242,0))];
+}
+
+.section-shell {
+  @apply relative overflow-hidden rounded-[30px] border border-white/65 bg-surface px-6 py-6 shadow-[0_28px_90px_-44px_rgba(19,33,59,0.34)] backdrop-blur-xl lg:px-8 lg:py-8;
+}
+
+.page-backdrop {
+  background-image:
+    radial-gradient(circle at top left, rgba(52, 89, 242, 0.12), transparent 24%),
+    radial-gradient(circle at 82% 22%, rgba(125, 156, 255, 0.18), transparent 16%);
+}
+
+.soft-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(94, 118, 168, 0.5) transparent;
+}
+
+.soft-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.soft-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(94, 118, 168, 0.34);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(rgba(143, 165, 205, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 165, 205, 0.15) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.glass-line {
+  background: linear-gradient(
+    90deg,
+    rgba(52, 89, 242, 0),
+    rgba(52, 89, 242, 0.24),
+    rgba(52, 89, 242, 0)
+  );
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float-up {
+  animation: float-up 0.55s ease-out both;
+}
